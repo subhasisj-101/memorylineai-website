@@ -1598,43 +1598,6 @@ body.monthly .annual-only::after { content: ' (Annual only)'; font-size: 0.6rem;
 .contact-section .section-title { color: white; }
 .contact-section .section-body { color: rgba(255,255,255,0.5); margin: 0 auto 3rem; text-align: center; }
 
-.contact-form {
-  max-width: 480px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.form-field {
-  width: 100%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-sm);
-  padding: 0.9rem 1.2rem;
-  color: white;
-  font-size: 0.875rem;
-  font-family: 'Outfit', sans-serif;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-  appearance: none;
-}
-
-.form-field::placeholder { color: rgba(255,255,255,0.25); }
-
-.form-field:focus {
-  border-color: rgba(28,78,107,0.5);
-  background: rgba(28,78,107,0.07);
-}
-
-.form-field option { background: #12203A; }
-
 .contact-meta {
   display: flex;
   justify-content: center;
@@ -1829,11 +1792,7 @@ footer {
     font-size: clamp(1.6rem, 6vw, 2.4rem) !important;
   }
 
-  /* CONTACT FORM */
-  .form-row {
-    flex-direction: column !important;
-    gap: 0.75rem !important;
-  }
+  /* CONTACT */
   .contact-meta {
     flex-direction: column !important;
     gap: 1rem !important;
@@ -2503,30 +2462,15 @@ footer {
   <div class="container">
     <div class="section-eyebrow" style="justify-content:center;">Join the Waitlist</div>
     <h2 class="section-title">Be Among the First<br><em>Families to Experience It</em></h2>
-    <p class="section-body">We are opening MemoryLineAI to a small group of pilot families and schools in Odisha first. Leave your details and we will reach out personally within 24 hours.</p>
+    <p class="section-body">We are opening MemoryLineAI to a small group of pilot families and schools in Odisha first. Email us to ask about early access.</p>
 
-    <form class="contact-form scroll-reveal" onsubmit="handleSubmit(event)">
-      <div class="form-row">
-        <input type="text" class="form-field" placeholder="Your Name" required>
-        <input type="email" class="form-field" placeholder="Email Address" required>
-      </div>
-      <div class="form-row">
-        <input type="tel" class="form-field" placeholder="Phone Number">
-        <select class="form-field">
-          <option value="" disabled selected>I am a...</option>
-          <option>Parent</option>
-          <option>Student</option>
-          <option>Teacher</option>
-          <option>School Principal</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <input type="text" class="form-field" placeholder="School Name (optional)">
-      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:1rem;border-radius:14px;">
-        Request Early Access
+    <div class="scroll-reveal" style="max-width:480px;margin:0 auto;">
+      <a href="mailto:subhasisj@memorylineai.com?subject=Early%20access" class="btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:1rem;border-radius:14px;">
+        Email us
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </form>
+      </a>
+      <div class="meta-val" style="margin-top:1rem;">subhasisj@memorylineai.com</div>
+    </div>
 
     <div class="contact-meta">
       <div class="meta-item">
@@ -2598,14 +2542,6 @@ function setMonthly() {
   document.body.classList.add('monthly');
   document.getElementById('btn-monthly').classList.add('active');
   document.getElementById('btn-annual').classList.remove('active');
-}
-
-// Form submit
-function handleSubmit(e){
-  e.preventDefault();
-  var b = e.target.querySelector('.btn-primary, button[type="submit"], button');
-  if(b){ b.textContent = "Thank you — we'll reach out within 24 hours."; b.disabled = true; }
-  return false;
 }
 </script>
 
