@@ -134,7 +134,7 @@ main h2 { margin: 26px 0 10px; font-size: 1.25rem; }
 /* AR view */
 .ar { position: fixed; inset: 0; overflow: hidden; background: var(--navy); }
 /* MindAR puts the camera video at z-index -2, so the stage must be its own stacking context. */
-.ar-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.ar-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; touch-action: none; }
 .ar-close {
   position: absolute;
   top: calc(12px + env(safe-area-inset-top));
