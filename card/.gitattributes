@@ -1,0 +1,3 @@
+# Keep the CRLF line endings the vCard format needs, whatever core.autocrlf says.
+*.vcf -text
+*.mind binary

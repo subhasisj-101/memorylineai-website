@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subhasis Jena, Founder &amp; Developer, MemorylineAI</title>
+<meta name="description" content="Call, WhatsApp or save my contact, and point your phone at the wheel on my card to see eight management systems in AR.">
+<link rel="canonical" href="https://memorylineai.com/card/">
+<meta name="theme-color" content="#0F1B33">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="MemorylineAI">
+<meta property="og:url" content="https://memorylineai.com/card/">
+<meta property="og:title" content="Subhasis Jena, Founder &amp; Developer">
+<meta property="og:description" content="AI-powered management systems. Call, WhatsApp or save my contact, and see my card come alive in AR.">
+<meta property="og:image" content="https://memorylineai.com/card/assets/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colour wheel with AI at its centre, beside the name Subhasis Jena">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F1B33'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23F2A541' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@600&amp;display=swap">
+<link rel="stylesheet" href="./card.css">
+<script src="./card.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2a8.3 8.3 0 1 1 3.2 3.1z"/><path d="M9.2 8.3c-.6 3 3.3 7 6.4 6.5l.5-1.7-2-1-1 .9a5 5 0 0 1-2.1-2.1l.9-1-1-2z"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.4-3.8 3.3-6 7-6 1.4 0 2.7.3 3.8.9M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol>
+</svg>
+
+<main id="landing">
+  <!-- The back of the printed card. card.js draws the wheel from the SYSTEMS list. -->
+  <div class="card-back" aria-hidden="true">
+    <svg id="wheel" viewBox="-100 -100 200 200"></svg>
+    <p>AI-powered <strong>Management Systems</strong></p>
+  </div>
+
+  <h1>Subhasis Jena</h1>
+  <p class="role">Founder &amp; Developer</p>
+  <p class="about">Founder, MemorylineAI · <span>Patent Application No. 202531115418</span></p>
+
+  <button id="start-ar" class="btn btn-main" type="button">Start AR</button>
+  <p class="hint">Point at the wheel side of the card</p>
+  <p id="ar-error" class="error" role="alert"></p>
+
+  <!-- card.js copies this row into the AR view. -->
+  <nav id="contacts" class="contacts" aria-label="Contact Subhasis">
+    <a href="tel:+919348008139"><svg aria-hidden="true"><use href="#i-call"/></svg>Call</a>
+    <a href="https://wa.me/919348008139" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+    <a href="mailto:subhasisj@gmail.com"><svg aria-hidden="true"><use href="#i-email"/></svg>Email</a>
+    <!-- No download attribute: with it, iPhones save a file instead of opening the contact. -->
+    <a href="./subhasis-jena.vcf"><svg aria-hidden="true"><use href="#i-save"/></svg>Save Contact</a>
+    <a href="https://memorylineai.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg>Website</a>
+  </nav>
+
+  <h2>Systems I build</h2>
+  <ul id="systems" class="systems"></ul>
+</main>
+
+<div id="ar" class="ar" hidden>
+  <div id="ar-stage" class="ar-stage"></div>
+  <div id="ar-guide" class="ar-guide" aria-hidden="true"></div>
+  <button id="ar-close" class="ar-close" type="button">Close</button>
+  <p id="ar-status" class="ar-status" role="status"></p>
+  <div id="ar-bar" class="ar-bar"></div>
+</div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-name">
+  <div class="sheet-body">
+    <button id="sheet-close" class="sheet-close" type="button" aria-label="Close details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2><span id="sheet-chip" class="chip"></span><span id="sheet-name"></span></h2>
+    <p id="sheet-text"></p>
+    <a id="sheet-whatsapp" class="btn btn-main" target="_blank" rel="noopener">WhatsApp me about this</a>
+    <a class="btn btn-line" href="tel:+919348008139">Call</a>
+  </div>
+</dialog>
+
+</body>
+</html>
