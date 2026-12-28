@@ -108,6 +108,9 @@ function openSheet(system) {
   $('sheet-chip').style.setProperty('--c', system.color);
   $('sheet-whatsapp').href = `${WHATSAPP}?text=${encodeURIComponent(
     `Hi Subhasis, I'm interested in your ${system.name} management system.`)}`;
+  // One solid button per sheet: the demo if there is one, otherwise WhatsApp.
+  $('sheet-whatsapp').classList.toggle('btn-main', !system.demoUrl);
+  $('sheet-whatsapp').classList.toggle('btn-line', !!system.demoUrl);
   $('sheet-demo').hidden = !system.demoUrl;
   if (system.demoUrl) {
     $('sheet-product').textContent = system.productName;
