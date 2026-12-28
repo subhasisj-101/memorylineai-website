@@ -111,6 +111,17 @@ h1 { margin-top: 22px; font-size: 2.25rem; letter-spacing: -.02em; }
   stroke-linejoin: round;
 }
 main .contacts { margin-top: 16px; padding: 6px 0; border-block: 1px solid var(--line); }
+.all-demos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 8px;
+  font-weight: 500;
+  color: var(--saffron);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 main h2 { margin: 26px 0 10px; font-size: 1.25rem; }
 .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -130,6 +141,16 @@ main h2 { margin: 26px 0 10px; font-size: 1.25rem; }
 }
 .systems button:active { background: var(--line); }
 .chip { flex: none; width: 16px; height: 16px; border-radius: 5px; background: var(--c); }
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--saffron);
+  border-radius: 6px;
+  font-size: .6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--saffron);
+}
 
 /* AR view */
 .ar { position: fixed; inset: 0; overflow: hidden; background: var(--navy); }
@@ -220,6 +241,8 @@ main h2 { margin: 26px 0 10px; font-size: 1.25rem; }
 .sheet h2 { display: flex; align-items: center; gap: 12px; padding-right: 48px; font-size: 1.5rem; }
 .sheet .chip { width: 24px; height: 24px; border-radius: 7px; }
 .sheet p { margin: 12px 0 20px; color: var(--muted); }
+.sheet-demo { margin-bottom: 10px; }
+.sheet .product { margin: 0 0 8px; font-size: .875rem; font-weight: 500; color: var(--saffron); }
 .sheet .btn + .btn { margin-top: 10px; }
 .sheet-close { position: absolute; top: 14px; right: 10px; width: 44px; height: 44px; padding: 10px; }
 .sheet-close svg { display: block; stroke: var(--muted); }

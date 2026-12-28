@@ -1,15 +1,19 @@
 'use strict';
 
 /* The eight systems, clockwise from 12 o'clock, as printed on the card.
-   Edit names and text here: the wheel, the list, the AR cards and the sheet all read from this. */
+   Edit names and text here: the wheel, the list, the AR cards and the sheet all read from this.
+   Add productName and demoUrl once a system has a live demo. */
 const SYSTEMS = [
-  { name: 'Patient',            color: '#6C9CF2', text: 'Appointments, patient records and billing for clinics' },
+  { name: 'Patient',            color: '#6C9CF2', text: 'Appointments, patient records and billing for clinics',
+    productName: 'Konark Care', demoUrl: 'https://demo.memorylineai.com/care' },
   { name: 'Showroom',           color: '#A08CF5', text: 'Stock, sales and customer follow-ups' },
-  { name: 'Student',            color: '#3CC9A8', text: 'Admissions, attendance, fees and results' },
+  { name: 'Student',            color: '#3CC9A8', text: 'Admissions, attendance, fees and results',
+    productName: 'Konark Learn', demoUrl: 'https://demo.memorylineai.com/learn' },
   { name: 'Event',              color: '#8ED36B', text: 'Registrations, ticketing and check-in' },
   { name: 'Membership',         color: '#F0CF55', text: 'Members, renewals and payments' },
   { name: 'Online voting',      color: '#EF8B5A', text: 'Secure ballots and instant results' },
-  { name: 'Hostel',             color: '#F07AA3', text: 'Rooms, residents, fees and complaints' },
+  { name: 'Hostel',             color: '#F07AA3', text: 'Rooms, residents, fees and complaints',
+    productName: 'Konark Stay', demoUrl: 'https://demo.memorylineai.com/stay' },
   { name: 'Hotel & Restaurant', color: '#5FD6EC', text: 'Orders, tables, kitchen and billing' },
 ];
 
@@ -77,6 +81,15 @@ function drawList() {
     chip.className = 'chip';
     chip.style.setProperty('--c', s.color);
     button.append(chip, s.name);
+    if (s.demoUrl) {
+      // Name and badge share one line, and the badge drops below the name on narrow phones.
+      const label = document.createElement('span');
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'Live demo';
+      label.append(s.name, ' ', badge);
+      button.replaceChildren(chip, label);
+    }
     button.addEventListener('click', () => openSheet(s));
     li.append(button);
     $('systems').append(li);
@@ -95,6 +108,11 @@ function openSheet(system) {
   $('sheet-chip').style.setProperty('--c', system.color);
   $('sheet-whatsapp').href = `${WHATSAPP}?text=${encodeURIComponent(
     `Hi Subhasis, I'm interested in your ${system.name} management system.`)}`;
+  $('sheet-demo').hidden = !system.demoUrl;
+  if (system.demoUrl) {
+    $('sheet-product').textContent = system.productName;
+    $('sheet-demo-link').href = system.demoUrl;
+  }
   sheetOpenedAt = performance.now();
   if (sheet.showModal) sheet.showModal();
   else sheet.setAttribute('open', '');
