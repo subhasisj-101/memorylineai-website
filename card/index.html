@@ -33,6 +33,9 @@
   <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.4-3.8 3.3-6 7-6 1.4 0 2.7.3 3.8.9M18 14v6M15 17h6"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1L4.5 9.5M4.5 4.5v5h5"/></symbol>
 </svg>
 
 <main id="landing">
@@ -69,8 +72,19 @@
   <div id="ar-stage" class="ar-stage"></div>
   <div id="ar-guide" class="ar-guide" aria-hidden="true"></div>
   <button id="ar-close" class="ar-close" type="button">Close</button>
+  <button id="ar-sound" class="ar-sound" type="button"><svg aria-hidden="true"><use/></svg></button>
   <p id="ar-status" class="ar-status" role="status"></p>
-  <div id="ar-bar" class="ar-bar"></div>
+  <div class="ar-foot">
+    <!-- card.js fills the grid from the SYSTEMS list. -->
+    <section id="ar-menu" class="ar-menu" aria-labelledby="menu-title" hidden>
+      <div class="menu-head">
+        <h2 id="menu-title">Systems I build</h2>
+        <button id="ar-replay" class="ar-replay" type="button"><svg aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
+      </div>
+      <ul id="menu-grid" class="menu-grid"></ul>
+    </section>
+    <div id="ar-bar" class="ar-bar"></div>
+  </div>
 </div>
 
 <dialog id="sheet" class="sheet" aria-labelledby="sheet-name">
