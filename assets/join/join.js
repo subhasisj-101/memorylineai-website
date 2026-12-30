@@ -9,27 +9,27 @@
   var codes = new URLSearchParams(location.search).getAll('code');
   var good = codes.length === 1 && /^[23456789BCDFGHJKMNPQRSTVWXYZ]{6}$/i.test(codes[0]);
   if (!good) {
-    byId('title').textContent = "This invite link isn't complete";
-    byId('broken').hidden = false;
+    byId('title').textContent = document.title = 'Get MemoryLineAI Kids';
     return;
   }
   var code = codes[0].toUpperCase();
 
   byId('code').textContent = code;
   byId('with-code').hidden = false;
+  byId('type-it').hidden = false;
   copyButton();
+
+  // Google Play hands this to the app after the install; the app looks for
+  // exactly "partner_code=" and a code.
+  byId('play').href += '&referrer=' + encodeURIComponent('partner_code=' + code);
 
   // Many Android tablets ask for the computer version of a page and then call
   // themselves Linux; their touch screen gives them away.
   var android = /Android/i.test(navigator.userAgent) ||
     (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
   if (android) {
-    // Google Play hands this to the app after the install; the app looks for
-    // exactly "partner_code=" and a code.
-    byId('play').href += '&referrer=' + encodeURIComponent('partner_code=' + code);
-    byId('fills-in').hidden = false;
+    byId('filled-in').hidden = false;
   } else {
-    byId('get').hidden = true;
     byId('not-android').hidden = false;
     var script = document.createElement('script');
     script.src = 'assets/join/qrcode.js';
